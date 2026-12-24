@@ -1,0 +1,21 @@
+# Changelog
+
+The version is in `main.py` and `pyproject.toml`, and a test checks that they
+match.
+
+## 1.0.0, 24 December 2026
+
+The first version. The automatic tests pass, but blind players have not tested
+it yet, and their reports are very welcome.
+
+- Games against the computer, an easy game, a challenge and games for two
+- Defenders to skate around, and a puck that slides and bounces
+- Shots with an aim and a power meter, bank shots, rebounds, and no luck
+- You are the goalie when the computer attacks
+- Face-offs, penalties, power plays, three periods and overtime
+- Speech through JAWS, NVDA, other screen readers or Windows
+- Stereo, or mono with ticks to count
+- Practice, sound lessons and a sound quiz
+- An opening announcement and the script that makes it
+- A Windows installer
+- Open source under the MIT License

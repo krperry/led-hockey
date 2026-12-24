@@ -1,0 +1,262 @@
+# LED Hockey
+
+An ice hockey game on a small rink of lights, in the style of the LED
+handhelds of the late 1970s. Win the face-off, skate past the defenders, and
+shoot where the goalie is not, straight or off the boards. Then keep your own
+net. You can play it entirely by ear. Sighted players get a rink made of
+lights. Both play the same game by the same rules.
+
+## Start
+
+On Windows, download the installer from the [latest
+release](https://github.com/krperry/led-hockey/releases/latest) and run it.
+You do not need Python or an administrator password. The installer is not
+signed, so Windows may warn about it.
+
+To run from the source code instead, install [uv](https://docs.astral.sh/uv/)
+and use:
+
+    uv run main.py
+
+It speaks through JAWS, NVDA or another running screen reader, and uses
+Windows speech if there is none.
+
+New to the game? Open Practice, then Learn the sounds.
+[ACCESSIBILITY.md](ACCESSIBILITY.md) teaches the whole game by ear.
+
+## How to play
+
+1. Press the Space bar for the face-off. Wait for the clack of the puck, and
+   press Space again at once. If you are faster, you attack.
+2. Press the Space bar to start your attack. The game says whether you attack
+   to the right or to the left. Skate with the arrow keys, around the
+   defenders.
+3. Hold the Space bar to shoot. Choose a part of the net with Up or Down
+   Arrow, and let go on the note with a bell in it, or on the marked light.
+4. When the computer attacks, you are the goalie. Move with Up and Down Arrow
+   to where the puck will go.
+
+## Keys
+
+| Key | What it does |
+|---|---|
+| Arrows | Skate. Hold one to go faster. |
+| Space bar | Start, and go for the puck at a face-off. Hold it to shoot, and let go. Tap it to push the puck ahead. |
+| Up and Down Arrow, while you hold Space | Aim higher or lower |
+| X | Aim at the next part of the net |
+| B | Bank shot off the upper board, off the lower board, or a straight shot |
+| P | Take a loose puck beside you |
+| Q and P | The face-off for Home and for Visitor, in a game for two |
+| S | Score |
+| T | Period, time left, and seconds left for this attack |
+| G | The net, the goalie and your aim, with the sound of the net |
+| D | Where the defenders are |
+| L | Where you and the puck are |
+| N | How long a power play still lasts |
+| K | Numbers of this game |
+| Backspace | The last message again |
+| F1 | What to do now. Press it again for the full help page. |
+| Escape | Stop the game and open the game menu |
+
+The question keys never change the game.
+
+## Rules
+
+- The rink has 9 columns and 7 rows. Row 1 is at the bottom. The net is at the
+  end, in rows 3, 4 and 5: the low, middle and high part.
+- Three periods of 2 minutes. The clock runs only during attacks. The sides
+  change ends after each period.
+- After a tie there is one more period, and the first goal wins. If nobody
+  scores, it stays a tie.
+- A face-off starts each period, and play after a goal. The puck drops after a
+  wait that nobody can foresee. Too early gives the puck to the other side.
+- Otherwise the sides attack in turn. An attack may last 30 seconds. The last
+  5 tick.
+- A shot that is on its way at the end of a period still counts.
+
+### Skating
+
+- The first step takes 0.27 seconds. If you keep going the same way, each step
+  takes 0.18 seconds. Every turn starts slowly again.
+- There is a way around behind the net. Skate along row 2 or 6 until you are
+  beside the net. Then Up or Down Arrow takes you around it in half a second.
+  You cannot shoot from there.
+
+### Shooting
+
+- The meter has 10 lights. Harder shots are faster. Light 8 is the hardest
+  that stays low. With 9 or 10 the puck hits the glass and comes back.
+- A weak shot goes only so far: about one and a half squares for each light.
+  Then the puck lies free.
+- A shot flies in a straight line to the part you aim at. If a defender stands
+  on the line, it is blocked, and the puck jumps back a little.
+- Too sharp an angle hits the post. You may aim at most one and a half rows
+  higher or lower for each column to the net.
+- A bank shot bounces from a board once. The goalie cannot tell where it goes
+  before it has hit the board. It may come from any angle, but it takes
+  longer.
+- The goalie follows you, but sometimes wanders. After the shot it needs a
+  moment to react, then moves one part at a time.
+- The goalie holds a shot with up to 5 lights. Harder shots jump back from its
+  pads, and you may shoot again.
+- There is no luck in any shot. The same shot with everyone in the same place
+  always ends the same way.
+
+### Loose pucks
+
+- Tap the Space bar to push the puck 3 squares, the way you last moved.
+- A loose puck slides one square every 0.11 seconds and bounces once from the
+  boards.
+- Run onto it, or press P when it is beside you. If it is farther away, you
+  lose a moment.
+- A defender who gets to it takes it, and your attack is over.
+
+### Defenders and the goalie's stick
+
+- Each defender holds a lane in front of the net. The nearest one comes to
+  you.
+- A defender beside you warns, then checks you: the puck slides away 2
+  squares, and you cannot skate for a moment. Step away in time and the
+  defender loses its balance.
+- Within 2 squares of the net, the goalie goes for the puck: four chirps, and
+  half a second later it pokes the puck away. From 3 squares away you have
+  time.
+
+| Difficulty | A defender steps every | Warning before a check | The goalie reacts in |
+|---|---|---|---|
+| Easy | 0.75 seconds | 0.6 seconds | 0.5 seconds |
+| Standard | 0.56 seconds | 0.48 seconds | 0.4 seconds |
+| Challenging | 0.42 seconds | 0.36 seconds | 0.31 seconds |
+
+### Penalties and power plays
+
+1. A defender may check you only from the front. A check from the side or from
+   behind is a penalty.
+2. That defender goes to the penalty box. You keep the puck, and go on where
+   you are.
+3. The power play lasts 20 seconds of your own attacks. What is left goes on
+   in your next attack. N tells how much.
+4. You hear a sound when 5 seconds are left, and when the defender is back.
+5. A goal ends the power play. There is never more than one penalty at a time.
+
+### Keeping goal
+
+You hear when the computer is about to shoot, but not where. The shot tells
+the part of the net. For a bank shot, the note comes after the board. Start in
+the middle: from there, each part is one step away. A hard shot jumps back
+from you, and the computer may shoot again.
+
+## Kinds of games
+
+- **Play the computer:** you are Home, against two defenders. When the
+  computer attacks, you are the goalie. Settings can have its attacks played
+  in a moment instead.
+- **Easy game:** the same, easy.
+- **Challenge the computer:** three quick defenders and a quick goalie.
+- **Two players:** two people take turns to attack at the keyboard. The
+  computer's defenders and goalie play for the other side. Both sides' first
+  attacks meet the same defense, and so on, so it is fair.
+- **Custom game:** choose the difficulty, players, defenders, length, what
+  happens in a tie, penalties, and the way behind the net.
+- **Practice:** reading the goalie, empty ice, catching the puck, bank shots,
+  moving defenders, power play, face-offs, and keeping goal. There are no
+  clocks. Moving defenders, power play and face-offs use the difficulty of the
+  custom game.
+
+## Settings
+
+The game remembers your choices and high scores in `%APPDATA%\LED Hockey`.
+
+- Sounds for blind players: on or off. When off, a game has only the arcade
+  sounds and no speech.
+- Announcements: full, short or off
+- Speakers: stereo or mono. Mono replaces left and right with ticks that you
+  can count.
+- The computer's attacks: you are the goalie, or quick, where you only hear
+  how it ended
+- Sound delay: makes up for wireless headphones when you shoot
+- Volumes: a master volume and one for each kind of sound. Each can be turned
+  off.
+- Display: brightness, high contrast, full screen. The window can be any size.
+- Opening announcement: on, off, or play it now
+- Try the sound device again: if it did not open at the start
+- Restore the default settings: asks first
+
+Settings change what you hear and see. They never make the game easier. Your
+screen reader sets the volume of the speech.
+
+## Menus
+
+Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape
+goes back. The mouse also works, but is never needed. Leaving the window stops
+the game. When you go on, three ticks count you in.
+
+## Opening announcement
+
+An announcer welcomes you each time the game starts. Any key skips it, and it
+can be turned off or played again in Settings. The words are in
+`assets/announcement.txt`. This makes `assets/welcome.wav` from them:
+
+    uv run make_announcement.py
+
+That uses Windows speech. To use a better voice, record the words and the last
+line as two 16-bit WAV files:
+
+    uv run make_announcement.py --voice words.wav --call shout.wav
+
+The other sounds in it are made by `sounds.py`. There is no music. If the file
+is missing, the game's own speech welcomes you.
+
+## Build the Windows installer
+
+    pwsh -File build.ps1
+
+This compiles the game with PyInstaller, runs a self-test on the result and
+makes `dist/LEDHockeySetup-<version>.exe` with Inno Setup 6. The installer
+needs no administrator password, and players do not need Python. If Inno Setup
+is not in `C:\tools\Inno Setup 6`, change the path in `build.ps1`.
+
+The game is made for Windows. The rules, sounds and picture should also work
+on Linux and macOS, but that has not been tried.
+
+## Make a release
+
+1. Set the new version in `main.py` and `pyproject.toml`.
+2. Add a part for it to the top of `CHANGELOG.md`.
+3. Commit and push to `main`.
+4. Run `pwsh -File release.ps1`.
+
+This runs the tests, builds the installer, and publishes it on GitHub with the
+changelog's part as the notes. You need the [GitHub command
+line](https://cli.github.com/).
+
+## Files
+
+- `game.py`: the rules, with no sound, picture or keys
+
+- `engine.py`: the steady clock under the rules
+- `main.py`: this game's keys, words and use of sounds
+- `shell.py`: menus, speech, settings and the window
+- `sounds.py` and `waves.py`: every sound, made from arithmetic
+- `picture.py` and `panel.py`: the drawing
+- `make_announcement.py`, `make_icon.py` and `make_help.py`: make the files in
+  `assets`
+- `tests/`: run with `uv run pytest`
+
+More to read: [ARCHITECTURE.md](ARCHITECTURE.md), [RESEARCH.md](RESEARCH.md),
+[TESTING.md](TESTING.md), [CHECKLIST.md](CHECKLIST.md),
+[CHANGELOG.md](CHANGELOG.md) and [ANNOUNCEMENT.md](ANNOUNCEMENT.md).
+
+## License and credits
+
+LED Hockey is open source under the [MIT License](LICENSE). It is by Ken Perry
+and builds on [LED Baseball](https://github.com/krperry/led-baseball) and [LED
+Football](https://github.com/krperry/mattal-football).
+
+The installer also contains Python, pygame-ce (LGPL), numpy,
+accessible_output2 and other libraries under their own licenses. Their texts
+are in the `licenses` folder where the game is installed.
+
+This is a new game in the style of the late 1970s. It is not connected with
+Mattel or any other maker, and contains no part of their programs, manuals or
+artwork.

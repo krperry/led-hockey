@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>LED Hockey help</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 44rem; margin: 0 auto; padding: 1.5rem;
+       font: 1.125rem/1.6 Arial, Helvetica, sans-serif; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { margin-top: 2.2rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid; padding: .45rem .7rem; text-align: left;
+         vertical-align: top; }
+li { margin: .4rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>LED Hockey help</h1>
+<nav aria-labelledby="contents">
+<h2 id="contents">On this page</h2>
+<ul>
+<li><a href="#start">Start</a></li>
+<li><a href="#how-to-play">How to play</a></li>
+<li><a href="#keys">Keys</a></li>
+<li><a href="#rules">Rules</a></li>
+<li><a href="#kinds-of-games">Kinds of games</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#menus">Menus</a></li>
+<li><a href="#by-ear">Playing LED Hockey by ear</a></li>
+</ul>
+</nav>
+<p>An ice hockey game on a small rink of lights, in the style of the LED handhelds of the late 1970s. Win the face-off, skate past the defenders, and shoot where the goalie is not, straight or off the boards. Then keep your own net. You can play it entirely by ear. Sighted players get a rink made of lights. Both play the same game by the same rules.</p>
+<h2 id="start">Start</h2>
+<p>On Windows, download the installer from the <a href="https://github.com/krperry/led-hockey/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
+<p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
+<pre><code>uv run main.py</code></pre>
+<p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
+<p>New to the game? Open Practice, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
+<h2 id="how-to-play">How to play</h2>
+<ol><li>Press the Space bar for the face-off. Wait for the clack of the puck, and press Space again at once. If you are faster, you attack.</li>
+<li>Press the Space bar to start your attack. The game says whether you attack to the right or to the left. Skate with the arrow keys, around the defenders.</li>
+<li>Hold the Space bar to shoot. Choose a part of the net with Up or Down Arrow, and let go on the note with a bell in it, or on the marked light.</li>
+<li>When the computer attacks, you are the goalie. Move with Up and Down Arrow to where the puck will go.</li></ol>
+<h2 id="keys">Keys</h2>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Arrows</th><td>Skate. Hold one to go faster.</td></tr>
+<tr><th scope="row">Space bar</th><td>Start, and go for the puck at a face-off. Hold it to shoot, and let go. Tap it to push the puck ahead.</td></tr>
+<tr><th scope="row">Up and Down Arrow, while you hold Space</th><td>Aim higher or lower</td></tr>
+<tr><th scope="row">X</th><td>Aim at the next part of the net</td></tr>
+<tr><th scope="row">B</th><td>Bank shot off the upper board, off the lower board, or a straight shot</td></tr>
+<tr><th scope="row">P</th><td>Take a loose puck beside you</td></tr>
+<tr><th scope="row">Q and P</th><td>The face-off for Home and for Visitor, in a game for two</td></tr>
+<tr><th scope="row">S</th><td>Score</td></tr>
+<tr><th scope="row">T</th><td>Period, time left, and seconds left for this attack</td></tr>
+<tr><th scope="row">G</th><td>The net, the goalie and your aim, with the sound of the net</td></tr>
+<tr><th scope="row">D</th><td>Where the defenders are</td></tr>
+<tr><th scope="row">L</th><td>Where you and the puck are</td></tr>
+<tr><th scope="row">N</th><td>How long a power play still lasts</td></tr>
+<tr><th scope="row">K</th><td>Numbers of this game</td></tr>
+<tr><th scope="row">Backspace</th><td>The last message again</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
+<tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
+<p>The question keys never change the game.</p>
+<h2 id="rules">Rules</h2>
+<ul><li>The rink has 9 columns and 7 rows. Row 1 is at the bottom. The net is at the end, in rows 3, 4 and 5: the low, middle and high part.</li>
+<li>Three periods of 2 minutes. The clock runs only during attacks. The sides change ends after each period.</li>
+<li>After a tie there is one more period, and the first goal wins. If nobody scores, it stays a tie.</li>
+<li>A face-off starts each period, and play after a goal. The puck drops after a wait that nobody can foresee. Too early gives the puck to the other side.</li>
+<li>Otherwise the sides attack in turn. An attack may last 30 seconds. The last 5 tick.</li>
+<li>A shot that is on its way at the end of a period still counts.</li></ul>
+<h3 id="skating">Skating</h3>
+<ul><li>The first step takes 0.27 seconds. If you keep going the same way, each step takes 0.18 seconds. Every turn starts slowly again.</li>
+<li>There is a way around behind the net. Skate along row 2 or 6 until you are beside the net. Then Up or Down Arrow takes you around it in half a second. You cannot shoot from there.</li></ul>
+<h3 id="shooting">Shooting</h3>
+<ul><li>The meter has 10 lights. Harder shots are faster. Light 8 is the hardest that stays low. With 9 or 10 the puck hits the glass and comes back.</li>
+<li>A weak shot goes only so far: about one and a half squares for each light. Then the puck lies free.</li>
+<li>A shot flies in a straight line to the part you aim at. If a defender stands on the line, it is blocked, and the puck jumps back a little.</li>
+<li>Too sharp an angle hits the post. You may aim at most one and a half rows higher or lower for each column to the net.</li>
+<li>A bank shot bounces from a board once. The goalie cannot tell where it goes before it has hit the board. It may come from any angle, but it takes longer.</li>
+<li>The goalie follows you, but sometimes wanders. After the shot it needs a moment to react, then moves one part at a time.</li>
+<li>The goalie holds a shot with up to 5 lights. Harder shots jump back from its pads, and you may shoot again.</li>
+<li>There is no luck in any shot. The same shot with everyone in the same place always ends the same way.</li></ul>
+<h3 id="loose-pucks">Loose pucks</h3>
+<ul><li>Tap the Space bar to push the puck 3 squares, the way you last moved.</li>
+<li>A loose puck slides one square every 0.11 seconds and bounces once from the boards.</li>
+<li>Run onto it, or press P when it is beside you. If it is farther away, you lose a moment.</li>
+<li>A defender who gets to it takes it, and your attack is over.</li></ul>
+<h3 id="defenders-and-the-goalie-s-stick">Defenders and the goalie's stick</h3>
+<ul><li>Each defender holds a lane in front of the net. The nearest one comes to you.</li>
+<li>A defender beside you warns, then checks you: the puck slides away 2 squares, and you cannot skate for a moment. Step away in time and the defender loses its balance.</li>
+<li>Within 2 squares of the net, the goalie goes for the puck: four chirps, and half a second later it pokes the puck away. From 3 squares away you have time.</li></ul>
+<table><thead><tr><th scope="col">Difficulty</th><th scope="col">A defender steps every</th><th scope="col">Warning before a check</th><th scope="col">The goalie reacts in</th></tr></thead><tbody><tr><th scope="row">Easy</th><td>0.75 seconds</td><td>0.6 seconds</td><td>0.5 seconds</td></tr>
+<tr><th scope="row">Standard</th><td>0.56 seconds</td><td>0.48 seconds</td><td>0.4 seconds</td></tr>
+<tr><th scope="row">Challenging</th><td>0.42 seconds</td><td>0.36 seconds</td><td>0.31 seconds</td></tr></tbody></table>
+<h3 id="penalties-and-power-plays">Penalties and power plays</h3>
+<ol><li>A defender may check you only from the front. A check from the side or from behind is a penalty.</li>
+<li>That defender goes to the penalty box. You keep the puck, and go on where you are.</li>
+<li>The power play lasts 20 seconds of your own attacks. What is left goes on in your next attack. N tells how much.</li>
+<li>You hear a sound when 5 seconds are left, and when the defender is back.</li>
+<li>A goal ends the power play. There is never more than one penalty at a time.</li></ol>
+<h3 id="keeping-goal">Keeping goal</h3>
+<p>You hear when the computer is about to shoot, but not where. The shot tells the part of the net. For a bank shot, the note comes after the board. Start in the middle: from there, each part is one step away. A hard shot jumps back from you, and the computer may shoot again.</p>
+<h2 id="kinds-of-games">Kinds of games</h2>
+<ul><li><strong>Play the computer:</strong> you are Home, against two defenders. When the computer attacks, you are the goalie. Settings can have its attacks played in a moment instead.</li>
+<li><strong>Easy game:</strong> the same, easy.</li>
+<li><strong>Challenge the computer:</strong> three quick defenders and a quick goalie.</li>
+<li><strong>Two players:</strong> two people take turns to attack at the keyboard. The computer's defenders and goalie play for the other side. Both sides' first attacks meet the same defense, and so on, so it is fair.</li>
+<li><strong>Custom game:</strong> choose the difficulty, players, defenders, length, what happens in a tie, penalties, and the way behind the net.</li>
+<li><strong>Practice:</strong> reading the goalie, empty ice, catching the puck, bank shots, moving defenders, power play, face-offs, and keeping goal. There are no clocks. Moving defenders, power play and face-offs use the difficulty of the custom game.</li></ul>
+<h2 id="settings">Settings</h2>
+<p>The game remembers your choices and high scores in <code>%APPDATA%\LED Hockey</code>.</p>
+<ul><li>Sounds for blind players: on or off. When off, a game has only the arcade sounds and no speech.</li>
+<li>Announcements: full, short or off</li>
+<li>Speakers: stereo or mono. Mono replaces left and right with ticks that you can count.</li>
+<li>The computer's attacks: you are the goalie, or quick, where you only hear how it ended</li>
+<li>Sound delay: makes up for wireless headphones when you shoot</li>
+<li>Volumes: a master volume and one for each kind of sound. Each can be turned off.</li>
+<li>Display: brightness, high contrast, full screen. The window can be any size.</li>
+<li>Opening announcement: on, off, or play it now</li>
+<li>Try the sound device again: if it did not open at the start</li>
+<li>Restore the default settings: asks first</li></ul>
+<p>Settings change what you hear and see. They never make the game easier. Your screen reader sets the volume of the speech.</p>
+<h2 id="menus">Menus</h2>
+<p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works, but is never needed. Leaving the window stops the game. When you go on, three ticks count you in.</p>
+<h2 id="by-ear">Playing LED Hockey by ear</h2>
+<p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
+<h3 id="the-first-ten-minutes">The first ten minutes</h3>
+<ol><li>In the main menu, open Practice, then Learn the sounds. Play your strides in rows 1 to 7, then the three places of the goalie.</li>
+<li>Open Reading the goalie. Press Space. Listen to the double knock: that is the goalie. Hold Space, press Up or Down Arrow to aim at another part, and let go on the bell.</li>
+<li>Open Empty ice. Skate to the net and shoot from 3 squares away. G tells how far it is.</li>
+<li>Open Catching the puck. Follow the hiss.</li>
+<li>Open Moving defenders. When you hear three quick chirps, step away.</li>
+<li>Open Keep goal. Wait in the middle, and move when you hear the note after the shot.</li></ol>
+<h3 id="up-down-left-and-right">Up, down, left and right</h3>
+<ul><li><strong>Up and down are notes.</strong> Each of the seven rows has a note, low at the bottom and high at the top. Your strides, the puck, the goalie and your aim all use the same seven notes. Rows 3, 4 and 5 are the net.</li>
+<li><strong>Left and right are sides.</strong> You hear your own strides from their place on the rink. You hear everything else from where you are: a defender in your right ear is to your right.</li>
+<li><strong>Defenders are different.</strong> The note of a buzz tells whether the defender is above or below you, and not its row.</li></ul>
+<p>When you attack to the left, everything is turned round, as in the picture.</p>
+<h3 id="every-sound">Every sound</h3>
+<table><thead><tr><th scope="col">What it is</th><th scope="col">What you hear</th><th scope="col">In mono</th></tr></thead><tbody><tr><th scope="row">Your stride with the puck</th><td>Skates scrape, with the note of the row</td><td>Ticks tell how far from the middle of the rink</td></tr>
+<tr><th scope="row">You stand still</th><td>The same, quieter, every 0.6 seconds</td><td>The same</td></tr>
+<tr><th scope="row">Your stride without the puck</th><td>More scrape and a short note</td><td>The same</td></tr>
+<tr><th scope="row">Defender 1</th><td>A low growl</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">Defender 2</th><td>Two quick thin buzzes</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">Defender 3</th><td>Three high clicks</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">A defender above you</th><td>Its note is higher</td><td>The same</td></tr>
+<tr><th scope="row">A defender is close</th><td>Its sound comes more often</td><td>The same</td></tr>
+<tr><th scope="row">A defender is about to check you</th><td>Three quick rising chirps</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">The defender missed</th><td>One falling chirp</td><td>The same</td></tr>
+<tr><th scope="row">A check</th><td>A heavy thud</td><td>The same</td></tr>
+<tr><th scope="row">The goalie</th><td>A double knock with the note of its row. It comes more often as you get nearer, and at once when it moves.</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">The goalie comes for the puck</th><td>Four high chirps</td><td>The same</td></tr>
+<tr><th scope="row">The goalie pokes the puck away</th><td>Two falling clacks</td><td>The same</td></tr>
+<tr><th scope="row">Your aim</th><td>Two clear bells with the note of the row</td><td>The same</td></tr>
+<tr><th scope="row">A bank shot is chosen</th><td>A slide up or down, then the boards</td><td>The same</td></tr>
+<tr><th scope="row">Power</th><td>Rising notes. The hardest safe shot has a bell in it.</td><td>The same</td></tr>
+<tr><th scope="row">A push</th><td>A dull tap</td><td>The same</td></tr>
+<tr><th scope="row">The puck slides</th><td>A thin glassy hiss with the note of the row</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">The puck lies free</th><td>The hiss repeats</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">The boards</th><td>A wooden bang</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">You have the puck again</th><td>Two rising notes</td><td>The same</td></tr>
+<tr><th scope="row">You reach too far</th><td>A dull rush of air</td><td>The same</td></tr>
+<tr><th scope="row">A shot</th><td>A crack, then a bell with the note of the row it flies to</td><td>The same</td></tr>
+<tr><th scope="row">A bank shot</th><td>A crack. After the bang of the board comes the bell with the note.</td><td>The same</td></tr>
+<tr><th scope="row">The shot in flight</th><td>A short note for each square</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">A blocked shot</th><td>A thud with a hiss</td><td>The same</td></tr>
+<tr><th scope="row">Off the pads</th><td>A thud and a quick rise</td><td>The same</td></tr>
+<tr><th scope="row">The goalie holds the puck</th><td>A thud and a whistle</td><td>The same</td></tr>
+<tr><th scope="row">The post</th><td>A long clang</td><td>The same</td></tr>
+<tr><th scope="row">Too hard</th><td>A slide up, and the ring of the glass</td><td>The same</td></tr>
+<tr><th scope="row">The computer is about to shoot</th><td>A rising slide</td><td>The same</td></tr>
+<tr><th scope="row">A goal</th><td>The horn, twice, and a roar. For the computer, falling notes.</td><td>The same</td></tr>
+<tr><th scope="row">You lose the puck</th><td>A low falling pair</td><td>The same</td></tr>
+<tr><th scope="row">A face-off</th><td>Two low notes. Later the clack of the puck: now!</td><td>The same</td></tr>
+<tr><th scope="row">You won the face-off</th><td>Two rising notes</td><td>The same</td></tr>
+<tr><th scope="row">A penalty</th><td>A whistle and three rising bells</td><td>The same</td></tr>
+<tr><th scope="row">Five seconds of a power play are left</th><td>Two falling bells</td><td>The same</td></tr>
+<tr><th scope="row">The power play is over</th><td>Three falling bells</td><td>The same</td></tr>
+<tr><th scope="row">The last five seconds of an attack</th><td>One thin tick a second</td><td>The same</td></tr>
+<tr><th scope="row">The end of a period</th><td>One long horn</td><td>The same</td></tr></tbody></table>
+<p>Two defenders never sound at the same instant. A defender and the goalie are heard as soon as they move.</p>
+<h3 id="getting-past-a-defender">Getting past a defender</h3>
+<p>If a buzz is on the side of the net, close, and with the same note as before you moved, the defender is in your way. Go up or down a row or two until its note changes, then go on. Or tap Space to push the puck past it, and skate around.</p>
+<p>A shot at a near defender in your row is blocked. Go around first, or press B and use a board.</p>
+<h3 id="beating-the-goalie">Beating the goalie</h3>
+<ol><li>Stop 3 squares from the net. Press G if you are not sure.</li>
+<li>Listen to the knocks. Low, middle or high?</li>
+<li>Hold Space and aim at the part farthest from them. The bells of your aim and the knocks use the same notes, so you hear the distance between them.</li>
+<li>Let go on the bell. If the knocks come to your part while you wait, change your aim.</li>
+<li>If you hear the thud and the quick rise, the puck is free in front of you. Go and shoot again.</li></ol>
+<h3 id="finding-a-loose-puck">Finding a loose puck</h3>
+<p>The hiss has the note of the row, and its side tells left and right. Compare it with your own stride. When it is beside you, P is the quickest way to take it. L tells where it is.</p>
+<h3 id="keeping-goal">Keeping goal</h3>
+<p>Your own place is the double knock. The attacker's strides have the note of their row, and come more from the middle as it gets near. After the rising slide, compare the bell of the shot with your own knock: higher means Up Arrow, lower means Down Arrow. If they are the same, stay.</p>
+<p>You do not hear your own defenders while you keep goal, because you cannot use them. The picture shows them, and D tells where they are.</p>
+<h3 id="if-your-shots-always-seem-late">If your shots always seem late</h3>
+<p>Wireless headphones can play sounds a tenth of a second late or more. Open Settings, then Sound delay, and choose a number. Your shot then counts from what you heard. Face-offs do not use this setting. If they are too hard with such headphones, use an easy game or a cable.</p>
+<h3 id="exercises">Exercises</h3>
+<ol><li><strong>Name the row.</strong> In Empty ice, skate about, say your row, then press L.</li>
+<li><strong>Two apart.</strong> In Reading the goalie, shoot only when it is low or high, at the other end.</li>
+<li><strong>Around the wall.</strong> In Bank shots, listen for the bang of the board and the note after it.</li>
+<li><strong>Behind the net.</strong> In Empty ice, go around the net and hear how the goalie follows.</li>
+<li><strong>Ten saves.</strong> In Keep goal, press K after a while. How many did you save?</li></ol>
+<h3 id="left-and-right-with-one-ear-or-one-speaker">Left and right with one ear or one speaker</h3>
+<p>Choose mono under Speakers in Settings. Ticks then take the place of left and right:</p>
+<ul><li><strong>Low ticks before a sound:</strong> it is to the left.</li>
+<li><strong>High ticks after a sound:</strong> it is to the right.</li>
+<li><strong>How many ticks:</strong> one is near, two is farther, three is far.</li>
+<li><strong>No ticks:</strong> it is straight ahead.</li></ul>
+<h3 id="speech">Speech</h3>
+<p>The game speaks through JAWS, NVDA or another running screen reader, or else Windows speech. Nothing you must react to is ever told by speech alone. When you ask a question during play, the game's sounds get softer for a moment so you can hear the answer.</p>
+<p>Settings, then Announcements, has three choices:</p>
+<ul><li><strong>Full:</strong> every result.</li>
+<li><strong>Short:</strong> fewer words.</li>
+<li><strong>Off:</strong> only what you must act on.</li></ul>
+<p>Backspace says the last message again.</p>
+<h3 id="if-something-is-wrong">If something is wrong</h3>
+<ul><li><strong>No sounds:</strong> open Settings and choose Try the sound device again. Then look at the master volume.</li>
+<li><strong>No speech:</strong> make sure your screen reader is running, and that Sounds for blind players is on.</li>
+<li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
+<li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
+<h3 id="what-has-not-been-tested">What has not been tested</h3>
+<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-hockey/issues">the project's issues page</a>.</p>
+</main>
+</body>
+</html>
