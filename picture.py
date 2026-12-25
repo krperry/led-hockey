@@ -1,6 +1,7 @@
 """Draws the rink, its lights and its numbers."""
 import pygame
 
+import classic
 from game import (BEHIND, BEST, COLUMNS, FACE, FLIGHT, GOAL, LEVELS, LOOSE,
                   METER, MIDDLE, ROWS, SPOTS, Game)
 from panel import BLACK, BOARD, RED, WHITE, YELLOW, Panel
@@ -135,6 +136,57 @@ class Rink(Panel):
             pygame.draw.rect(surface, color, cell)
             if n == BEST - 1:
                 pygame.draw.rect(surface, WHITE, cell.inflate(6, 8), 3)
+
+
+    # ---- the original game -----------------------------------------------
+    def original(self, surface, game) -> None:
+        """Eighteen lights, the goal and two penalty boxes."""
+        def place(where):
+            return 600 + (where[0] - 2) * 150, 610 - where[1] * 115
+
+        color = WHITE if self.contrast else LINE
+        red = WHITE if self.contrast else (150, 50, 55)
+        pygame.draw.rect(surface, color, (240, 215, 720, 450), 3,
+                         border_top_left_radius=170,
+                         border_top_right_radius=170)
+        pygame.draw.line(surface, color, (243, 555), (957, 555), 3)
+        pygame.draw.line(surface, red, (290, 322), (910, 322), 2)
+        for x in (450, 750):
+            pygame.draw.circle(surface, red, (x, 495), 56, 2)
+        shown = game.state == classic.PAUSE and game.good
+        net = pygame.Rect(540, 292, 120, 48)
+        pygame.draw.rect(surface, YELLOW if shown else color, net,
+                         0 if shown else 3)
+        for x in range(560, 660, 20):
+            pygame.draw.line(surface, color, (x, 292), (x, 339), 1)
+        for where in classic.RINK:
+            self.light(surface, place(where), "off")
+            if where in classic.SPOTS:           # a shot can go in from here
+                left, top = place(where)
+                pygame.draw.line(surface, color, (left - 20, top + 34),
+                                 (left + 20, top + 34), 3)
+        for home, guard in game.men.items():
+            shape, tint = (("ring", ORANGE) if home == classic.GOALIE else
+                           ("frame", BLUE))
+            self.light(surface, place(guard), shape, tint, 20)
+        self.light(surface, place(game.place),
+                   "dot" if game.puck is None else "open diamond", RED, 22)
+        if game.puck:
+            self.light(surface, place(game.puck), "dot", YELLOW, 12)
+        for side, x in enumerate((180, 1020)):   # who committed the penalty
+            box = pygame.Rect(x - 45, 235, 90, 50)
+            pygame.draw.rect(surface, color, box, 3)
+            self.text(surface, "PENALTY", (x, 218), 15, color)
+            if game.box and side != game.team:
+                self.light(surface, box.center, "frame", BLUE, 16)
+        self.window(surface, (300, 24), "HOME", f"{game.scores[0]:2d}", 28)
+        self.window(surface, (490, 24), "PERIOD", str(game.period), 28)
+        self.window(surface, (690, 24), "MINUTES", f"{game.minutes:2d}", 28)
+        self.window(surface, (900, 24), "VISITOR", f"{game.scores[1]:2d}",
+                    28)
+        x = 180 if game.team == classic.HOME else 1020
+        self.light(surface, (x, 72), "right" if x < 600 else "left", YELLOW,
+                   16)
 
 
 def draw_icon(big: pygame.Surface) -> None:

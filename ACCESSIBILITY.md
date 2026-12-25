@@ -4,9 +4,26 @@ You need no sight, no stereo and no fast speech to play. The sounds and the
 picture show the same game at the same moment. Neither tells more than the
 other, and playing by ear is not an easier game.
 
+## The original game by ear
+
+1. In Help, open Learn the sounds. The sounds that begin with "Original game"
+   are at the end.
+2. Choose Slow speed. Press Up Arrow to start.
+3. Skate about, one press for each step. A step with a second, higher note is
+   a place to shoot from.
+4. The defensemen growl one after the other, from left to right. The goalie is
+   a double buzz. A higher buzz is farther up than you.
+5. Stand in row 3 or row 2 at the side. When the growl beside the goalie moves
+   away, step in. If you hear two quick bells, press Space at once.
+6. A high beep means that you bumped into someone. Don't do it twice.
+
+Press L for your place and whether the way is clear, or D for the defenders.
+
+The rest of this page is about the new game.
+
 ## The first ten minutes
 
-1. In the main menu, open Practice, then Learn the sounds. Play your strides
+1. In the main menu, open New game, then Practice, then Learn the sounds. Play your strides
    in rows 1 to 7, then the three places of the goalie.
 2. Open Reading the goalie. Press Space. Listen to the double knock: that is
    the goalie. Hold Space, press Up or Down Arrow to aim at another part, and

@@ -526,7 +526,7 @@ def test_the_end_of_a_game_and_the_high_score(app):
 
 
 def test_every_kind_of_game_starts_and_draws(app):
-    for page in ("Main menu", "Custom game", "Practice"):
+    for page in ("Main menu", "New game", "Custom game", "Practice"):
         for line in main.App.PAGES[page]:
             if line in app.actions():
                 app.leave_game()

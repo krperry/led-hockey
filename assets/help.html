@@ -23,28 +23,63 @@ li { margin: .4rem 0; }
 <h2 id="contents">On this page</h2>
 <ul>
 <li><a href="#start">Start</a></li>
-<li><a href="#how-to-play">How to play</a></li>
-<li><a href="#keys">Keys</a></li>
-<li><a href="#rules">Rules</a></li>
-<li><a href="#kinds-of-games">Kinds of games</a></li>
+<li><a href="#the-original-game">The original game</a></li>
+<li><a href="#how-to-play-the-new-game">How to play the new game</a></li>
+<li><a href="#keys-of-the-new-game">Keys of the new game</a></li>
+<li><a href="#rules-of-the-new-game">Rules of the new game</a></li>
+<li><a href="#kinds-of-new-games">Kinds of new games</a></li>
 <li><a href="#settings">Settings</a></li>
 <li><a href="#menus">Menus</a></li>
 <li><a href="#by-ear">Playing LED Hockey by ear</a></li>
 </ul>
 </nav>
-<p>An ice hockey game on a small rink of lights, in the style of the LED handhelds of the late 1970s. Win the face-off, skate past the defenders, and shoot where the goalie is not, straight or off the boards. Then keep your own net. You can play it entirely by ear. Sighted players get a rink made of lights. Both play the same game by the same rules.</p>
+<p>Mattel's little Hockey handheld of 1978, made again for blind and sighted players. You can play it entirely by ear. Sighted players get a rink made of lights. Both play the same game by the same rules.</p>
+<p>Three defensemen and a goalie guard the net. Wait for an opening, step in, and shoot before it closes.</p>
+<p>There is also a new game, with aimed shots, bank shots and a net that you keep yourself.</p>
 <h2 id="start">Start</h2>
 <p>On Windows, download the installer from the <a href="https://github.com/krperry/led-hockey/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
 <p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
 <pre><code>uv run main.py</code></pre>
 <p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
-<p>New to the game? Open Practice, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
-<h2 id="how-to-play">How to play</h2>
+<p>New to the game? Open Help, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
+<h2 id="the-original-game">The original game</h2>
+<p>Choose Speed 1 in the main menu. At speed 2 the defense is twice as fast. Slow speed is ours, for learning.</p>
+<ol><li>Visitor starts in the right corner of row 1, and Home in the left one. One person can play for both teams, or two people take turns.</li>
+<li>Press an arrow to start. Each press is one step.</li>
+<li>When you hear two quick bells, nobody is in the way. Press the Space bar to shoot.</li>
+<li>After one beep or two, the puck is loose. Skate to it before a defender does.</li></ol>
+<p>The rules:</p>
+<ul><li>The rink has 5 columns and 4 rows. The net is in the middle, between row 3 and row 4. Row 4 is behind the net and has only the 3 middle places.</li>
+<li>A shot flies straight or diagonally. It goes in from the seven places below, unless a defender or the goalie is in its way.</li>
+<li>From row 3, just left or right of the middle, the shot passes the goalie.</li>
+<li>Each defender keeps to a part of the rink. The goalie leaves the net too.</li>
+<li>One bump into a defender is free in each turn. The second is a penalty: the other team gets the puck, and one defenseman is in the box for 2 minutes of the clock, or until that team loses the puck.</li>
+<li>A defender beside you may steal the puck or knock it loose. Standing still makes that likelier.</li>
+<li>After a goal, a steal or a penalty the other team has the puck.</li>
+<li>There are three periods of 2 and a half minutes. The clock counts 20. Visitor opens the first period. Then the computer decides.</li></ul>
+<p>The places to shoot from are marked X, and the net is between rows 3 and 4. Your step has a second, higher note there.</p>
+<pre><code>row 4     . . .
+row 3   . X X X .
+row 2   X . X . X
+row 1   . . X . .</code></pre>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Arrows</th><td>One step for each press</td></tr>
+<tr><th scope="row">Space bar</th><td>Shoot</td></tr>
+<tr><th scope="row">S</th><td>Score. Down Arrow also tells it before you start, as on the original.</td></tr>
+<tr><th scope="row">C or T</th><td>Period and game clock</td></tr>
+<tr><th scope="row">D</th><td>Where the goalie and the defensemen are</td></tr>
+<tr><th scope="row">L</th><td>Where you are, and whether the way is clear</td></tr>
+<tr><th scope="row">B</th><td>Where the loose puck or the net is</td></tr>
+<tr><th scope="row">N</th><td>How long the penalty still lasts</td></tr>
+<tr><th scope="row">G</th><td>Everything about the game</td></tr>
+<tr><th scope="row">Backspace, F1, Escape</th><td>As in the new game</td></tr></tbody></table>
+<p>Original game options sets 1 to 3 defensemen, the length of a period, and whether the defense can take the puck from you. Only games with the original's options count for the high score.</p>
+<p>RESEARCH.md says how the original was measured and what is not known.</p>
+<h2 id="how-to-play-the-new-game">How to play the new game</h2>
 <ol><li>Press the Space bar for the face-off. Wait for the clack of the puck, and press Space again at once. If you are faster, you attack.</li>
 <li>Press the Space bar to start your attack. The game says whether you attack to the right or to the left. Skate with the arrow keys, around the defenders.</li>
 <li>Hold the Space bar to shoot. Choose a part of the net with Up or Down Arrow, and let go on the note with a bell in it, or on the marked light.</li>
 <li>When the computer attacks, you are the goalie. Move with Up and Down Arrow to where the puck will go.</li></ol>
-<h2 id="keys">Keys</h2>
+<h2 id="keys-of-the-new-game">Keys of the new game</h2>
 <table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Arrows</th><td>Skate. Hold one to go faster.</td></tr>
 <tr><th scope="row">Space bar</th><td>Start, and go for the puck at a face-off. Hold it to shoot, and let go. Tap it to push the puck ahead.</td></tr>
 <tr><th scope="row">Up and Down Arrow, while you hold Space</th><td>Aim higher or lower</td></tr>
@@ -63,7 +98,7 @@ li { margin: .4rem 0; }
 <tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
 <tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
 <p>The question keys never change the game.</p>
-<h2 id="rules">Rules</h2>
+<h2 id="rules-of-the-new-game">Rules of the new game</h2>
 <ul><li>The rink has 9 columns and 7 rows. Row 1 is at the bottom. The net is at the end, in rows 3, 4 and 5: the low, middle and high part.</li>
 <li>Three periods of 2 minutes. The clock runs only during attacks. The sides change ends after each period.</li>
 <li>After a tie there is one more period, and the first goal wins. If nobody scores, it stays a tie.</li>
@@ -102,7 +137,7 @@ li { margin: .4rem 0; }
 <li>A goal ends the power play. There is never more than one penalty at a time.</li></ol>
 <h3 id="keeping-goal">Keeping goal</h3>
 <p>You hear when the computer is about to shoot, but not where. The shot tells the part of the net. For a bank shot, the note comes after the board. Start in the middle: from there, each part is one step away. A hard shot jumps back from you, and the computer may shoot again.</p>
-<h2 id="kinds-of-games">Kinds of games</h2>
+<h2 id="kinds-of-new-games">Kinds of new games</h2>
 <ul><li><strong>Play the computer:</strong> you are Home, against two defenders. When the computer attacks, you are the goalie. Settings can have its attacks played in a moment instead.</li>
 <li><strong>Easy game:</strong> the same, easy.</li>
 <li><strong>Challenge the computer:</strong> three quick defenders and a quick goalie.</li>
@@ -126,8 +161,17 @@ li { margin: .4rem 0; }
 <p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works, but is never needed. Leaving the window stops the game. When you go on, three ticks count you in.</p>
 <h2 id="by-ear">Playing LED Hockey by ear</h2>
 <p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
+<h3 id="the-original-game-by-ear">The original game by ear</h3>
+<ol><li>In Help, open Learn the sounds. The sounds that begin with "Original game" are at the end.</li>
+<li>Choose Slow speed. Press Up Arrow to start.</li>
+<li>Skate about, one press for each step. A step with a second, higher note is a place to shoot from.</li>
+<li>The defensemen growl one after the other, from left to right. The goalie is a double buzz. A higher buzz is farther up than you.</li>
+<li>Stand in row 3 or row 2 at the side. When the growl beside the goalie moves away, step in. If you hear two quick bells, press Space at once.</li>
+<li>A high beep means that you bumped into someone. Don't do it twice.</li></ol>
+<p>Press L for your place and whether the way is clear, or D for the defenders.</p>
+<p>The rest of this page is about the new game.</p>
 <h3 id="the-first-ten-minutes">The first ten minutes</h3>
-<ol><li>In the main menu, open Practice, then Learn the sounds. Play your strides in rows 1 to 7, then the three places of the goalie.</li>
+<ol><li>In the main menu, open New game, then Practice, then Learn the sounds. Play your strides in rows 1 to 7, then the three places of the goalie.</li>
 <li>Open Reading the goalie. Press Space. Listen to the double knock: that is the goalie. Hold Space, press Up or Down Arrow to aim at another part, and let go on the bell.</li>
 <li>Open Empty ice. Skate to the net and shoot from 3 squares away. G tells how far it is.</li>
 <li>Open Catching the puck. Follow the hiss.</li>

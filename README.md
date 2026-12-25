@@ -1,10 +1,14 @@
 # LED Hockey
 
-An ice hockey game on a small rink of lights, in the style of the LED
-handhelds of the late 1970s. Win the face-off, skate past the defenders, and
-shoot where the goalie is not, straight or off the boards. Then keep your own
-net. You can play it entirely by ear. Sighted players get a rink made of
+Mattel's little Hockey handheld of 1978, made again for blind and sighted
+players. You can play it entirely by ear. Sighted players get a rink made of
 lights. Both play the same game by the same rules.
+
+Three defensemen and a goalie guard the net. Wait for an opening, step in, and
+shoot before it closes.
+
+There is also a new game, with aimed shots, bank shots and a net that you keep
+yourself.
 
 ## Start
 
@@ -21,10 +25,68 @@ and use:
 It speaks through JAWS, NVDA or another running screen reader, and uses
 Windows speech if there is none.
 
-New to the game? Open Practice, then Learn the sounds.
+New to the game? Open Help, then Learn the sounds.
 [ACCESSIBILITY.md](ACCESSIBILITY.md) teaches the whole game by ear.
 
-## How to play
+## The original game
+
+Choose Speed 1 in the main menu. At speed 2 the defense is twice as fast. Slow
+speed is ours, for learning.
+
+1. Visitor starts in the right corner of row 1, and Home in the left one. One
+   person can play for both teams, or two people take turns.
+2. Press an arrow to start. Each press is one step.
+3. When you hear two quick bells, nobody is in the way. Press the Space bar to
+   shoot.
+4. After one beep or two, the puck is loose. Skate to it before a defender
+   does.
+
+The rules:
+
+- The rink has 5 columns and 4 rows. The net is in the middle, between row 3
+  and row 4. Row 4 is behind the net and has only the 3 middle places.
+- A shot flies straight or diagonally. It goes in from the seven places below,
+  unless a defender or the goalie is in its way.
+- From row 3, just left or right of the middle, the shot passes the goalie.
+- Each defender keeps to a part of the rink. The goalie leaves the net too.
+- One bump into a defender is free in each turn. The second is a penalty: the
+  other team gets the puck, and one defenseman is in the box for 2 minutes of
+  the clock, or until that team loses the puck.
+- A defender beside you may steal the puck or knock it loose. Standing still
+  makes that likelier.
+- After a goal, a steal or a penalty the other team has the puck.
+- There are three periods of 2 and a half minutes. The clock counts 20.
+  Visitor opens the first period. Then the computer decides.
+
+The places to shoot from are marked X, and the net is between rows 3 and 4.
+Your step has a second, higher note there.
+
+    row 4     . . .
+    row 3   . X X X .
+    row 2   X . X . X
+    row 1   . . X . .
+
+| Key | What it does |
+|---|---|
+| Arrows | One step for each press |
+| Space bar | Shoot |
+| S | Score. Down Arrow also tells it before you start, as on the original. |
+| C or T | Period and game clock |
+| D | Where the goalie and the defensemen are |
+| L | Where you are, and whether the way is clear |
+| B | Where the loose puck or the net is |
+| N | How long the penalty still lasts |
+| G | Everything about the game |
+| Backspace, F1, Escape | As in the new game |
+
+Original game options sets 1 to 3 defensemen, the length of a period, and
+whether the defense can take the puck from you. Only games with the original's
+options count for the high score.
+
+[RESEARCH.md](RESEARCH.md) says how the original was measured and what is not
+known.
+
+## How to play the new game
 
 1. Press the Space bar for the face-off. Wait for the clack of the puck, and
    press Space again at once. If you are faster, you attack.
@@ -36,7 +98,7 @@ New to the game? Open Practice, then Learn the sounds.
 4. When the computer attacks, you are the goalie. Move with Up and Down Arrow
    to where the puck will go.
 
-## Keys
+## Keys of the new game
 
 | Key | What it does |
 |---|---|
@@ -60,7 +122,7 @@ New to the game? Open Practice, then Learn the sounds.
 
 The question keys never change the game.
 
-## Rules
+## Rules of the new game
 
 - The rink has 9 columns and 7 rows. Row 1 is at the bottom. The net is at the
   end, in rows 3, 4 and 5: the low, middle and high part.
@@ -146,7 +208,7 @@ the part of the net. For a bank shot, the note comes after the board. Start in
 the middle: from there, each part is one step away. A hard shot jumps back
 from you, and the computer may shoot again.
 
-## Kinds of games
+## Kinds of new games
 
 - **Play the computer:** you are Home, against two defenders. When the
   computer attacks, you are the goalie. Settings can have its attacks played
@@ -232,7 +294,9 @@ line](https://cli.github.com/).
 
 ## Files
 
-- `game.py`: the rules, with no sound, picture or keys
+- `classic.py`: the rules of the original, with no sound, picture or keys
+- `handheld.py`: the keys, words and sounds of the original
+- `game.py`: the rules of the new game
 
 - `engine.py`: the steady clock under the rules
 - `main.py`: this game's keys, words and use of sounds
@@ -257,6 +321,5 @@ The installer also contains Python, pygame-ce (LGPL), numpy,
 accessible_output2 and other libraries under their own licenses. Their texts
 are in the `licenses` folder where the game is installed.
 
-This is a new game in the style of the late 1970s. It is not connected with
-Mattel or any other maker, and contains no part of their programs, manuals or
-artwork.
+This is a fan-made game. It is not connected with Mattel, and contains no part
+of its programs, manuals, recordings or artwork.

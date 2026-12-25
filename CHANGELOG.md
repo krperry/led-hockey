@@ -3,6 +3,16 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.1.0, 25 December 2026
+
+- The main game is now Mattel's Hockey of 1978. Its rules come from the
+  manual. The moves of the defense, the clock and the sounds were measured in
+  videos of a working one.
+- Speed 1, speed 2, and a slow speed that is not in the original
+- Options: 1 to 3 defensemen, shorter or longer periods, and no steals
+- Two bells tell you when nobody is between you and the net
+- The game of version 1.0 is still here, under New game.
+
 ## 1.0.0, 24 December 2026
 
 The first version. The automatic tests pass, but blind players have not tested

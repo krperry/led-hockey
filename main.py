@@ -1,10 +1,15 @@
 """LED Hockey, for blind and sighted players. Run: uv run main.py"""
+import functools
+
 import pygame
 
+import handheld
 import shell
 from game import (AHEAD, ATTACK, BACK, BEST, COLUMNS, DOWN, FACE, GOAL,
                   LIVE, LOOSE, METER, MIDDLE, MOVING, OVER, POWER_PLAY,
                   READY, ROWS, SPOTS, TEAMS, UP, Game, Rules, distance)
+from handheld import (HOW_ORIGINAL, LENGTH, LENGTHS, MEN, STEALS,
+                      Handheld)
 from picture import Rink
 from shell import LEARN, ON_OFF, QUIZ, VOLUMES, Shell, plural
 
@@ -82,9 +87,19 @@ GUIDE = [
 ]
 
 
+def or_original(method):
+    """While the original game is played, its Handheld does this instead."""
+    @functools.wraps(method)
+    def run(self, *details):
+        if self.original and self.game:
+            return getattr(self.original, method.__name__)(*details)
+        return method(self, *details)
+    return run
+
+
 class App(Shell):
     NAME = "LED Hockey"
-    VERSION = "1.0.0"                    # keep the same as pyproject.toml
+    VERSION = "1.1.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "player": "Player volume", "defender 0": "Defender volume",
         "defender 1": "Defender volume", "defender 2": "Defender volume",
@@ -95,6 +110,9 @@ class App(Shell):
                     "Warning volume", "Puck volume", "Clock volume",
                     "Score volume")
     OPTIONS = {
+        MEN: (("3", "2", "1"), "3"),
+        LENGTH: (tuple(LENGTHS), "2 and a half minutes"),
+        STEALS: (ON_OFF, "on"),
         "Difficulty": (("easy", "standard", "challenging"), "standard"),
         "Players": ((ONE, TWO), ONE),
         "Defenders": (("1", "2", "3"), "2"),
@@ -112,9 +130,13 @@ class App(Shell):
         "Clock volume": (VOLUMES, "40"),
         "Score volume": (VOLUMES, "80")}
     PAGES = {
-        "Main menu": ["Play the computer", "Easy game",
-                      "Challenge the computer", "Two players", "Custom game",
-                      "Practice", "High scores", "Settings", "Help"],
+        "Main menu": ["Speed 1", "Speed 2", "Slow speed",
+                      "Original game options", "New game", "High scores",
+                      "Settings", "Help"],
+        "Original game options": [MEN, LENGTH, STEALS],
+        "New game": ["Play the computer", "Easy game",
+                     "Challenge the computer", "Two players", "Custom game",
+                     "Practice"],
         "Custom game": ["Start the custom game", "Difficulty", "Players",
                         "Defenders", "Minutes in a period", "Tied games",
                         "Penalties", "The way behind the net"],
@@ -123,22 +145,28 @@ class App(Shell):
                      "Face-offs", "Keep goal", LEARN, QUIZ,
                      "Practice guide"],
         "Settings": ["The computer's attacks", "Sound delay"],
-        "Help": [LEARN, "How to play", "Full help page", "About"],
+        "Help": [LEARN, HOW_ORIGINAL, "How to play the new game",
+                 "Full help page", "About"],
         "Game menu": ["Go on with the game", "Start this game again",
                       "Settings", "Help", "Leave the game"]}
     TEXTS = {
-        "How to play": HELP, "Practice guide": GUIDE,
-        "About": [f"{NAME}, version {VERSION}. A new game in the style of "
-                  "the LED handhelds of the late 1970s. It is not a copy of "
-                  "any of them, and is not connected with their makers. The "
+        HOW_ORIGINAL: handheld.HELP, "How to play the new game": HELP,
+        "Practice guide": GUIDE,
+        "About": [f"{NAME}, version {VERSION}. Mattel Electronics Hockey "
+                  "of 1978, made again from its manual, and a new hockey "
+                  "game. It is fan-made and is not connected with Mattel. The "
                   "source code is at github.com/krperry/led-hockey."]}
     RECORDS = {
+        "original 1": "Most goals of a team, speed 1: {}",
+        "original 2": "Most goals of a team, speed 2: {}",
         "standard": "Most goals against the computer: {}",
         "easy": "Most goals in an easy game: {}",
         "challenge": "Most goals in a challenge game: {}"}
     HINT = ("Arrows: skate   Hold Space: shoot   Tap: push   X: aim   "
             "B: bank   P: take the puck   F1: help")
+    NEW_HINT = HINT
     game: Game | None
+    original: Handheld | None = None     # set while the original is played
 
     def __init__(self, **more):
         self.radar = [0.0, 0.0, 0.0]     # until each defender is heard
@@ -167,6 +195,9 @@ class App(Shell):
         def practice(drill, words, level="easy"):
             return lambda: self.start(Rules(level, drill=drill), words)
         return {
+            "Speed 1": lambda: self.start_original("1"),
+            "Speed 2": lambda: self.start_original("2"),
+            "Slow speed": lambda: self.start_original("slow"),
             "Play the computer": lambda: self.start(
                 Rules(solo=True, keep=keep), "You are Home. ", "standard"),
             "Easy game": lambda: self.start(
@@ -186,9 +217,18 @@ class App(Shell):
             "Power play": practice("power", "Power play. ", c["Difficulty"]),
             "Face-offs": practice("draws", "Face-offs. ", c["Difficulty"]),
             "Keep goal": practice("goalie", "You are the goalie. "),
-            "Start this game again": lambda: self.start(*self.restart)}
+            "Start this game again": lambda: (
+                self.start_original(self.original.speed) if self.original
+                else self.start(*self.restart))}
+
+    def start_original(self, speed, seed=None):
+        self.original = Handheld(self, speed, self.rng.randrange(10 ** 9)
+                                 if seed is None else seed)
+        self.game, self.HINT = self.original.game, Handheld.HINT
+        self.begin(self.original.ready_text())
 
     def start(self, rules, words="", record="", seed=None):
+        self.original, self.HINT = None, self.NEW_HINT
         self.restart = (rules, words, record)
         self.record = record
         self.game = Game(rules, self.rng.randrange(10 ** 9) if seed is None
@@ -208,6 +248,7 @@ class App(Shell):
                 pygame.K_LEFT: BACK if right else AHEAD,
                 pygame.K_RIGHT: AHEAD if right else BACK}
 
+    @or_original
     def game_key(self, key):
         g = self.game
         ask = {pygame.K_s: self.score_text, pygame.K_t: self.clock_text,
@@ -271,6 +312,7 @@ class App(Shell):
         else:
             self.play("player", "not_now")
 
+    @or_original
     def game_key_up(self, key):
         g = self.game
         if key in self.held:
@@ -284,6 +326,7 @@ class App(Shell):
             g.release(self.delay)
         self.show_events()
 
+    @or_original
     def let_go(self):
         """A shot that was being held is taken back."""
         self.held = []
@@ -294,6 +337,7 @@ class App(Shell):
                 self.game.state = LIVE
 
     # ---- time ------------------------------------------------------------
+    @or_original
     def busy(self):
         return self.game is not None and (
             self.game.state in (FACE, *MOVING)
@@ -304,6 +348,7 @@ class App(Shell):
         """The computer attacks, and you do not want to keep goal."""
         return self.game.computer_has_puck and not self.game.you_keep
 
+    @or_original
     def advance(self, seconds):
         g = self.game
         if self.quick_turn and g.state in (READY, *MOVING):
@@ -372,6 +417,7 @@ class App(Shell):
                       side=g.way * (column - COLUMNS // 2))
 
     # ---- what happened ---------------------------------------------------
+    @or_original
     def show_events(self):
         for kind, *details in self.game.take_events() if self.game else ():
             handler = getattr(self, "on_" + kind.replace(" ", "_"), None)
@@ -729,15 +775,18 @@ class App(Shell):
             f"{plural(t.draws, 'face-off')} won."
             for i, t in ((i, self.game.tally[i]) for i in teams))
 
+    @or_original
     def go_on_text(self):
         return ("Press Enter for the menu." if self.game.state == OVER
                 else self.turn_text())
 
+    @or_original
     def score_line(self):
         if self.game.practice:
             return self.score_text()
         return f"{self.score_text()}   {self.clock_text()}"
 
+    @or_original
     def prompt(self):
         g = self.game
         if g.state == OVER:
@@ -756,6 +805,7 @@ class App(Shell):
                 METER: "Up, Down: aim   Let go on the marked light",
                 LOOSE: "Skate to the puck"}.get(g.state, "")
 
+    @or_original
     def what_to_do(self):
         g = self.game
         if g.state == OVER:
@@ -866,9 +916,23 @@ class App(Shell):
             ("Too hard: against the glass", "arcade", "glass", (), 0),
             ("You lose the puck", "arcade", "lost", (), 0),
             ("An attack starts", "arcade", "whistle", (), 0),
-            ("The end of a period", "arcade", "horn", (), 0)]
+            ("The end of a period", "arcade", "horn", (), 0),
+            ("Original game: a step to a place to shoot from", "player",
+             "spot_step", (4,), 0),
+            ("Original game: the way to the net is clear", "warning",
+             "open_way", (), 0),
+            ("Original game: your free bump", "warning", "free_bump", (), 0),
+            ("Original game: a shot is blocked", "arcade", "one_beep", (),
+             0),
+            ("Original game: a defender knocks the puck loose", "arcade",
+             "two_beeps", (), 0),
+            ("Original game: a goal", "arcade", "sirens", (4,), 0),
+            ("Original game: you lose the puck", "arcade", "referee", (), 0),
+            ("Original game: a penalty", "arcade", "two_whistles", (), 0),
+            ("Original game: the ticking", "clock", "clock_tick", (), 0)]
 
     # ---- picture ---------------------------------------------------------
+    @or_original
     def board_view(self):
         g = self.game
         hidden = g.computer_has_puck and not (g.shot and g.shot.seen)
@@ -881,6 +945,7 @@ class App(Shell):
                 tuple((d.number, d.place, d.reach > 0)
                       for d in g.defenders))
 
+    @or_original
     def draw_board(self, surface):
         self.panel.draw(surface, self.game)
 
