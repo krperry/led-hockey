@@ -79,9 +79,15 @@ Your step has a second, higher note there.
 | G | Everything about the game |
 | Backspace, F1, Escape | As in the extended games |
 
-Options also sets 1 to 3 defensemen, the length of a period, and
-whether the defense can take the puck from you. Only games with the original's
-options count for the high score.
+## Options of the original
+
+- **Speed:** 1; 2; slow. At first 1.
+- **Defensemen in the original game:** 3, 2 or 1. At first 3.
+- **Length of an original period:** 2 and a half minutes; 1 minute; 5 minutes.
+  At first 2 and a half minutes.
+- **The defense can take the puck from you:** on at first
+
+Only games with the original's options count for the high score.
 
 [RESEARCH.md](RESEARCH.md) says how the original was measured and what is not
 known.
@@ -239,8 +245,24 @@ from you, and the computer may shoot again.
   happens in a tie, penalties, and the way behind the net.
 - **Practice:** reading the goalie, empty ice, catching the puck, bank shots,
   moving defenders, power play, face-offs, and keeping goal. There are no
-  clocks. Moving defenders, power play and face-offs use the difficulty of the
-  custom game.
+  clocks. Moving defenders, power play and face-offs use the difficulty
+  in Options.
+
+## Options of the extended games
+
+The Custom game uses these. Moving defenders, Power play and Face-offs, in
+Practice, use the Difficulty too. The other games have settings of their own.
+
+- **Difficulty:** easy; standard; challenging. At first standard.
+- **Players:** you and the computer; two players. At first you and the
+  computer.
+- **Defenders:** 1, 2 or 3. At first 2.
+- **Minutes in a period:** 1, 2, 3 or 5. At first 2.
+- **Tied games:** overtime; end in a tie. At first overtime.
+- **Penalties:** on at first
+- **The way behind the net:** open; closed. At first open.
+- **Practice:** Reading the goalie; Empty ice; Catching the puck; Bank shots;
+  Moving defenders; Power play; Face-offs; Keep goal; Practice guide.
 
 ## Settings
 
