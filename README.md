@@ -77,7 +77,7 @@ Your step has a second, higher note there.
 | B | Where the loose puck or the net is |
 | N | How long the penalty still lasts |
 | G | Everything about the game |
-| Backspace, F1, Escape | As in the new kinds |
+| Backspace, F1, Escape | As in the extended games |
 
 Options also sets 1 to 3 defensemen, the length of a period, and
 whether the defense can take the puck from you. Only games with the original's
@@ -86,10 +86,24 @@ options count for the high score.
 [RESEARCH.md](RESEARCH.md) says how the original was measured and what is not
 known.
 
-## How to play the new kinds
+## Choose a game
 
-Choose one in Options, under Kind of game. Their practice is there too, under
-Practice for the new kinds of game.
+The main menu has these lines, in this order:
+
+1. **Play** starts the chosen game at once.
+2. **Game type** is original or extended. Original is the game of the
+   handheld. Extended has the newer games.
+3. **Extended game** chooses one of the newer games. This line is there only
+   when Game type is extended.
+4. **Options** has the options of that type.
+5. **High scores**, **Settings** and **Help** come last.
+
+The game remembers what you chose, also the next time you start it.
+
+## How to play the extended games
+
+Set Game type to extended, and choose one under Extended game. Their practice
+is in Options, under Practice.
 
 1. Press the Space bar for the face-off. Wait for the clack of the puck, and
    press Space again at once. If you are faster, you attack.
@@ -101,7 +115,7 @@ Practice for the new kinds of game.
 4. When the computer attacks, you are the goalie. Move with Up and Down Arrow
    to where the puck will go.
 
-## Keys of the new kinds
+## Keys of the extended games
 
 | Key | What it does |
 |---|---|
@@ -125,7 +139,7 @@ Practice for the new kinds of game.
 
 The question keys never change the game.
 
-## Rules of the new kinds
+## Rules of the extended games
 
 - The rink has 9 columns and 7 rows. Row 1 is at the bottom. The net is at the
   end, in rows 3, 4 and 5: the low, middle and high part.
@@ -211,7 +225,7 @@ the part of the net. For a bank shot, the note comes after the board. Start in
 the middle: from there, each part is one step away. A hard shot jumps back
 from you, and the computer may shoot again.
 
-## The new kinds of game
+## The extended games
 
 - **Play the computer:** you are Home, against two defenders. When the
   computer attacks, you are the goalie. Settings can have its attacks played
@@ -302,6 +316,7 @@ line](https://cli.github.com/).
 - `game.py`: the rules of the new game
 
 - `engine.py`: the steady clock under the rules
+- `gamemenu.py`: the main menu, with the games and their options
 - `main.py`: this game's keys, words and use of sounds
 - `shell.py`: menus, speech, settings and the window
 - `sounds.py` and `waves.py`: every sound, made from arithmetic

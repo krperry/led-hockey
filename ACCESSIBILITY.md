@@ -19,10 +19,10 @@ other, and playing by ear is not an easier game.
 
 Press L for your place and whether the way is clear, or D for the defenders.
 
-The rest of this page is about the new kinds of game. Their practice is in
-Options, under Practice for the new kinds of game.
+The rest of this page is about the extended games. Their practice is in
+Options, under Practice, when Game type is extended.
 
-## The first ten minutes with the new kinds
+## The first ten minutes with the extended games
 
 1. In Help, open Learn the sounds. Play your strides in rows 1 to 7, then the
    three places of the goalie.

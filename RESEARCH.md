@@ -111,7 +111,7 @@ opening makes about as many here.
 
 ## The new game
 
-The new kinds of game are not from any handheld. These are their own ideas:
+The extended games are not from any handheld. These are their own ideas:
 
 - A rink of 9 by 7 with a way around behind the net
 - Skating that gets faster while you keep going the same way
