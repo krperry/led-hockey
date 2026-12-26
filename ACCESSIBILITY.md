@@ -8,7 +8,7 @@ other, and playing by ear is not an easier game.
 
 1. In Help, open Learn the sounds. The sounds that begin with "Original game"
    are at the end.
-2. Choose Slow speed. Press Up Arrow to start.
+2. In Options, set Speed to slow. Choose Play. Press Up Arrow to start.
 3. Skate about, one press for each step. A step with a second, higher note is
    a place to shoot from.
 4. The defensemen growl one after the other, from left to right. The goalie is
@@ -19,15 +19,16 @@ other, and playing by ear is not an easier game.
 
 Press L for your place and whether the way is clear, or D for the defenders.
 
-The rest of this page is about the new game.
+The rest of this page is about the new kinds of game. Their practice is in
+Options, under Practice for the new kinds of game.
 
-## The first ten minutes
+## The first ten minutes with the new kinds
 
-1. In the main menu, open New game, then Practice, then Learn the sounds. Play your strides
-   in rows 1 to 7, then the three places of the goalie.
-2. Open Reading the goalie. Press Space. Listen to the double knock: that is
-   the goalie. Hold Space, press Up or Down Arrow to aim at another part, and
-   let go on the bell.
+1. In Help, open Learn the sounds. Play your strides in rows 1 to 7, then the
+   three places of the goalie.
+2. In Options, open the practice, then Reading the goalie. Press Space. Listen
+   to the double knock: that is the goalie. Hold Space, press Up or Down Arrow
+   to aim at another part, and let go on the bell.
 3. Open Empty ice. Skate to the net and shoot from 3 squares away. G tells how
    far it is.
 4. Open Catching the puck. Follow the hiss.
@@ -52,7 +53,8 @@ When you attack to the left, everything is turned round, as in the picture.
 
 | What it is | What you hear | In mono |
 |---|---|---|
-| Your stride with the puck | Skates scrape, with the note of the row | Ticks tell how far from the middle of the rink |
+| Your stride with the puck | Skates scrape, with the note of the row | Ticks
+   tell how far from the middle of the rink |
 | You stand still | The same, quieter, every 0.6 seconds | The same |
 | Your stride without the puck | More scrape and a short note | The same |
 | Defender 1 | A low growl | Ticks tell the side |
@@ -60,23 +62,28 @@ When you attack to the left, everything is turned round, as in the picture.
 | Defender 3 | Three high clicks | Ticks tell the side |
 | A defender above you | Its note is higher | The same |
 | A defender is close | Its sound comes more often | The same |
-| A defender is about to check you | Three quick rising chirps | Ticks tell the side |
+| A defender is about to check you | Three quick rising chirps | Ticks tell
+   the side |
 | The defender missed | One falling chirp | The same |
 | A check | A heavy thud | The same |
-| The goalie | A double knock with the note of its row. It comes more often as you get nearer, and at once when it moves. | Ticks tell the side |
+| The goalie | A double knock with the note of its row. It comes more often as
+   you get nearer, and at once when it moves. | Ticks tell the side |
 | The goalie comes for the puck | Four high chirps | The same |
 | The goalie pokes the puck away | Two falling clacks | The same |
 | Your aim | Two clear bells with the note of the row | The same |
 | A bank shot is chosen | A slide up or down, then the boards | The same |
 | Power | Rising notes. The hardest safe shot has a bell in it. | The same |
 | A push | A dull tap | The same |
-| The puck slides | A thin glassy hiss with the note of the row | Ticks tell the side |
+| The puck slides | A thin glassy hiss with the note of the row | Ticks tell
+   the side |
 | The puck lies free | The hiss repeats | Ticks tell the side |
 | The boards | A wooden bang | Ticks tell the side |
 | You have the puck again | Two rising notes | The same |
 | You reach too far | A dull rush of air | The same |
-| A shot | A crack, then a bell with the note of the row it flies to | The same |
-| A bank shot | A crack. After the bang of the board comes the bell with the note. | The same |
+| A shot | A crack, then a bell with the note of the row it flies to | The
+   same |
+| A bank shot | A crack. After the bang of the board comes the bell with the
+   note. | The same |
 | The shot in flight | A short note for each square | Ticks tell the side |
 | A blocked shot | A thud with a hiss | The same |
 | Off the pads | A thud and a quick rise | The same |
@@ -84,7 +91,8 @@ When you attack to the left, everything is turned round, as in the picture.
 | The post | A long clang | The same |
 | Too hard | A slide up, and the ring of the glass | The same |
 | The computer is about to shoot | A rising slide | The same |
-| A goal | The horn, twice, and a roar. For the computer, falling notes. | The same |
+| A goal | The horn, twice, and a roar. For the computer, falling notes. | The
+   same |
 | You lose the puck | A low falling pair | The same |
 | A face-off | Two low notes. Later the clack of the puck: now! | The same |
 | You won the face-off | Two rising notes | The same |

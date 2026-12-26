@@ -526,13 +526,17 @@ def test_the_end_of_a_game_and_the_high_score(app):
 
 
 def test_every_kind_of_game_starts_and_draws(app):
-    for page in ("Main menu", "New game", "Custom game", "Practice"):
-        for line in main.App.PAGES[page]:
+    assert app.chosen[main.KIND] == main.ORIGINAL
+    for kind in [*main.App.KINDS, *main.App.PAGES[main.DRILLS]]:
+        for line in ("Play" if kind in main.App.KINDS else kind,):
             if line in app.actions():
                 app.leave_game()
-                app.page, app.choice = page, main.App.PAGES[page].index(line)
-                app.key(pygame.K_RETURN)
+                if line == "Play":
+                    app.chosen[main.KIND] = kind
+                app.actions()[line]()
                 assert app.page == "game", line
+                if line == "Play":
+                    assert bool(app.original) == (kind == main.ORIGINAL)
                 press(app, pygame.K_SPACE)
                 for _ in range(8):
                     run_for(app, 0.4)

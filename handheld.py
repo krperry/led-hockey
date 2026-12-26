@@ -36,7 +36,7 @@ HELP = [
     "loose too. Skate to it before a defender does.",
     "After a goal, a whistle or a penalty the other team has the puck. "
     "There are three periods. The clock counts 20 minutes, which take 2 and "
-    "a half. Slow speed is not in the original.",
+    "a half. The slow speed is not in the original.",
     "To ask: S for the score, C or T for the clock, D for the defenders, L "
     "for your place and whether the way is clear, B for the loose puck or "
     "the net, N for the penalty, and G for everything. Before you start, "

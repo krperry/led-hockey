@@ -3,6 +3,14 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.2.0, 25 December 2026
+
+- The menu is simpler. Play starts the original at once. What is different
+  from it is a choice in Options: the speed, the defense, and the
+  newer kinds of game.
+- Practice for the newer kinds is in Options too, and the sound lessons and
+  the sound quiz are in Help.
+
 ## 1.1.0, 25 December 2026
 
 - The main game is now Mattel's Hockey of 1978. Its rules come from the

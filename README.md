@@ -30,8 +30,8 @@ New to the game? Open Help, then Learn the sounds.
 
 ## The original game
 
-Choose Speed 1 in the main menu. At speed 2 the defense is twice as fast. Slow
-speed is ours, for learning.
+Choose Play. It starts at speed 1. Options has speed 2, where the defense is
+twice as fast, and a slow speed that is ours, for learning.
 
 1. Visitor starts in the right corner of row 1, and Home in the left one. One
    person can play for both teams, or two people take turns.
@@ -77,16 +77,19 @@ Your step has a second, higher note there.
 | B | Where the loose puck or the net is |
 | N | How long the penalty still lasts |
 | G | Everything about the game |
-| Backspace, F1, Escape | As in the new game |
+| Backspace, F1, Escape | As in the new kinds |
 
-Original game options sets 1 to 3 defensemen, the length of a period, and
+Options also sets 1 to 3 defensemen, the length of a period, and
 whether the defense can take the puck from you. Only games with the original's
 options count for the high score.
 
 [RESEARCH.md](RESEARCH.md) says how the original was measured and what is not
 known.
 
-## How to play the new game
+## How to play the new kinds
+
+Choose one in Options, under Kind of game. Their practice is there too, under
+Practice for the new kinds of game.
 
 1. Press the Space bar for the face-off. Wait for the clack of the puck, and
    press Space again at once. If you are faster, you attack.
@@ -98,7 +101,7 @@ known.
 4. When the computer attacks, you are the goalie. Move with Up and Down Arrow
    to where the puck will go.
 
-## Keys of the new game
+## Keys of the new kinds
 
 | Key | What it does |
 |---|---|
@@ -122,7 +125,7 @@ known.
 
 The question keys never change the game.
 
-## Rules of the new game
+## Rules of the new kinds
 
 - The rink has 9 columns and 7 rows. Row 1 is at the bottom. The net is at the
   end, in rows 3, 4 and 5: the low, middle and high part.
@@ -208,7 +211,7 @@ the part of the net. For a bank shot, the note comes after the board. Start in
 the middle: from there, each part is one step away. A hard shot jumps back
 from you, and the computer may shoot again.
 
-## Kinds of new games
+## The new kinds of game
 
 - **Play the computer:** you are Home, against two defenders. When the
   computer attacks, you are the goalie. Settings can have its attacks played
