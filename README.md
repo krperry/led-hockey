@@ -264,6 +264,65 @@ Practice, use the Difficulty too. The other games have settings of their own.
 - **Practice:** Reading the goalie; Empty ice; Catching the puck; Bank shots;
   Moving defenders; Power play; Face-offs; Keep goal; Practice guide.
 
+## Game controller
+
+A game controller works as soon as you connect it. You never need one. The
+names are those of an Xbox controller. On a PlayStation controller, A is
+Cross, B is Circle, X is Square and Y is Triangle.
+
+### The original game
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick | One step for each press. |
+| A | Shoot. |
+| B | Where the loose puck or the net is. |
+| X | Where you are, and whether the way is clear. |
+| Y | Where the goalie and the defensemen are. |
+| Left bumper | Period and game clock. |
+| Right bumper | Score. Down also tells it before you start, as on the original. |
+| Left trigger | How long the penalty still lasts. |
+| Right trigger | Everything about the game. |
+
+### The extended games
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick | Skate. Hold one to go faster. |
+| Directional pad or left stick, up and down, while you hold A | Aim higher or lower. |
+| A | Start, and go for the puck at a face-off. Hold it to shoot, and let go. Tap it to push the puck ahead. |
+| B | Take a loose puck beside you. |
+| X | Aim at the next part of the net. |
+| Y | Bank shot off the upper board, off the lower board, or a straight shot. |
+| Left bumper | Where the defenders are. |
+| Right bumper | The net, the goalie and your aim, with the sound of the net. |
+| Left trigger | Where you and the puck are. |
+| Right trigger | Score. |
+| Right stick, up and down | Choose one of these, and press the stick to do it: Period, time left, and seconds left for this attack; How long a power play still lasts; Numbers of this game. |
+| Second controller | In a game for two with two controllers, each player presses A at the face-off. |
+
+### In every game
+
+| Control | What it does |
+| --- | --- |
+| Start | Stop the game and open the game menu, or go on. |
+| Back | What to do now. Press it again for the full help page. |
+| Press the left stick | The last message again. |
+
+### In the menus
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick | Up and down choose a line. Hold it to go on. Left goes back. |
+| A | Choose the line. |
+| B | Go back. |
+| X | The last message again. |
+| Left and right bumper | The first and the last line. |
+| Back | Help. |
+
+The controller vibrates with what happens in the game, if it can. Controller
+vibration, in Settings, turns that on or off for all LED games.
+
 ## Settings
 
 The game remembers your choices and high scores in `%APPDATA%\LED Hockey`.
@@ -341,6 +400,8 @@ line](https://cli.github.com/).
 
 - `engine.py`: the steady clock under the rules
 - `gamemenu.py`: the main menu, with the games and their options
+- `gamepad.py` and `gamepad_keys.py`: game controllers, the same in all LED
+  games
 - `main.py`: this game's keys, words and use of sounds
 - `shell.py`: menus, speech, settings and the window
 - `sounds.py` and `waves.py`: every sound, made from arithmetic
