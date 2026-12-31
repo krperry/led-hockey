@@ -17,7 +17,7 @@ other, and playing by ear is not an easier game.
    away, step in. If you hear two quick bells, press Space at once.
 6. A high beep means that you bumped into someone. Don't do it twice.
 
-Press L for your place and whether the way is clear, or D for the defenders.
+Press W for your place and whether the way is clear, or D for the defenders.
 
 The rest of this page is about the extended games. Their practice is in
 Options, under Practice, when Game type is extended.
@@ -129,8 +129,8 @@ and use a board.
 ## Finding a loose puck
 
 The hiss has the note of the row, and its side tells left and right. Compare
-it with your own stride. When it is beside you, P is the quickest way to take
-it. L tells where it is.
+it with your own stride. When it is beside you, F is the quickest way to take
+it. W tells where it is.
 
 ## Keeping goal
 
@@ -151,7 +151,7 @@ such headphones, use an easy game or a cable.
 
 ## Exercises
 
-1. **Name the row.** In Empty ice, skate about, say your row, then press L.
+1. **Name the row.** In Empty ice, skate about, say your row, then press W.
 2. **Two apart.** In Reading the goalie, shoot only when it is low or high, at
    the other end.
 3. **Around the wall.** In Bank shots, listen for the bang of the board and
@@ -183,7 +183,7 @@ Settings, then Announcements, has three choices:
 - **Short:** fewer words.
 - **Off:** only what you must act on.
 
-Backspace says the last message again.
+Backspace or Grave, the key above Tab, says the last message again.
 
 ## If something is wrong
 

@@ -71,11 +71,10 @@ Your step has a second, higher note there.
 | Arrows | One step for each press |
 | Space bar | Shoot |
 | S | Score. Down Arrow also tells it before you start, as on the original. |
-| C or T | Period and game clock |
+| C or T | Period and game clock, and how long a penalty still lasts |
 | D | Where the goalie and the defensemen are |
-| L | Where you are, and whether the way is clear |
+| W | Where you are, and whether the way is clear |
 | B | Where the loose puck or the net is |
-| N | How long the penalty still lasts |
 | G | Everything about the game |
 | Backspace, F1, Escape | As in the extended games |
 
@@ -130,16 +129,15 @@ is in Options, under Practice.
 | Up and Down Arrow, while you hold Space | Aim higher or lower |
 | X | Aim at the next part of the net |
 | B | Bank shot off the upper board, off the lower board, or a straight shot |
-| P | Take a loose puck beside you |
+| F | Take a loose puck beside you |
 | Q and P | The face-off for Home and for Visitor, in a game for two |
 | S | Score |
-| T | Period, time left, and seconds left for this attack |
+| T | Period, time left, seconds left for this attack, and how long a power play still lasts |
 | G | The net, the goalie and your aim, with the sound of the net |
 | D | Where the defenders are |
-| L | Where you and the puck are |
-| N | How long a power play still lasts |
+| W | Where you and the puck are |
 | K | Numbers of this game |
-| Backspace | The last message again |
+| Backspace, or Grave (`) | The last message again |
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 
@@ -192,7 +190,7 @@ The question keys never change the game.
 - Tap the Space bar to push the puck 3 squares, the way you last moved.
 - A loose puck slides one square every 0.11 seconds and bounces once from the
   boards.
-- Run onto it, or press P when it is beside you. If it is farther away, you
+- Run onto it, or press F when it is beside you. If it is farther away, you
   lose a moment.
 - A defender who gets to it takes it, and your attack is over.
 
@@ -220,7 +218,7 @@ The question keys never change the game.
 2. That defender goes to the penalty box. You keep the puck, and go on where
    you are.
 3. The power play lasts 20 seconds of your own attacks. What is left goes on
-   in your next attack. N tells how much.
+   in your next attack. T tells how much.
 4. You hear a sound when 5 seconds are left, and when the defender is back.
 5. A goal ends the power play. There is never more than one penalty at a time.
 
@@ -280,9 +278,8 @@ Circle, X is Square and Y is Triangle.
 | B | Where the loose puck or the net is. |
 | X | Where you are, and whether the way is clear. |
 | Y | Where the goalie and the defensemen are. |
-| Left bumper | Period and game clock. |
+| Left bumper or Left trigger | Period and game clock, and how long a penalty still lasts. |
 | Right bumper | Score. Down also tells it before you start, as on the original. |
-| Left trigger | How long the penalty still lasts. |
 | Right trigger | Everything about the game. |
 
 ### The extended games
@@ -299,7 +296,7 @@ Circle, X is Square and Y is Triangle.
 | Right bumper | The net, the goalie and your aim, with the sound of the net. |
 | Left trigger | Where you and the puck are. |
 | Right trigger | Score. |
-| Right stick, up and down | Choose one of these, and press the stick to do it: Period, time left, and seconds left for this attack; How long a power play still lasts; Numbers of this game. |
+| Right stick, up and down | Choose one of these, and press the stick to do it: Period, time left, seconds left for this attack, and how long a power play still lasts; Numbers of this game. |
 | Second controller | In a game for two with two controllers, each player presses A at the face-off. |
 
 ### In every game

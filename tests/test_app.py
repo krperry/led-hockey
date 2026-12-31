@@ -106,7 +106,8 @@ def test_two_players_have_a_key_each_at_a_face_off(app):
         assert app.game.team == team
 
 
-def test_a_tap_pushes_and_p_takes(app):
+@pytest.mark.parametrize("take", [pygame.K_f, pygame.K_p])
+def test_a_tap_pushes_and_f_takes(app, take):
     go(app, place=(2, 3))
     press(app, pygame.K_SPACE)
     assert app.game.state == LOOSE and heard(app, "push")
@@ -117,7 +118,7 @@ def test_a_tap_pushes_and_p_takes(app):
     run_for(app, 0.28)
     app.key_up(pygame.K_RIGHT)
     assert app.game.place == (4, 3) and heard(app, "skate")
-    press(app, pygame.K_p)
+    press(app, take)
     assert app.game.state == LIVE and heard(app, "recover")
 
 
@@ -169,11 +170,13 @@ def test_asking_never_changes_the_game(app):
     for key, words in (
             (pygame.K_s, "Home 2, Visitor 1."),
             (pygame.K_t, "Period 1, 1 minute 1 second left. 10 seconds for "
-                         "this attack."),
+                         "this attack. Home has 13 seconds of power play "
+                         "left."),
             (pygame.K_d, "Defender 1: 3 right, 2 up. Defender 2: 1 right, "
                          "1 down. Defender 3 is in the penalty box."),
             (pygame.K_g, "The net is to the right, 4 away. The goalie is in "
                          "the high part. You aim at the middle part."),
+            (pygame.K_w, "Column 5 of 9, row 3 of 7."),
             (pygame.K_l, "Column 5 of 9, row 3 of 7."),
             (pygame.K_n, "Home has 13 seconds of power play left."),
             (pygame.K_k, "Home: 0 goals from 0 shots")):
@@ -358,7 +361,7 @@ def attack_by_ear(app, near):
                 key = (pygame.K_RIGHT if "right" in words else
                        pygame.K_LEFT if "left" in words else
                        pygame.K_UP if "up" in words else pygame.K_DOWN)
-                press(app, pygame.K_p if words.count("1") == 1
+                press(app, pygame.K_f if words.count("1") == 1
                       and "," not in words else key)
                 column = app.game.place[0]   # L told it too
                 going = 0
